@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Dukaan</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f5f7;color:#222}
+header{background:#171717;color:white;padding:20px;text-align:center}
+header h1{margin:0;color:#ffbd39}
+.search{padding:15px}
+input{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;font-size:16px}
+.hero{background:#222;color:white;margin:10px;padding:25px;border-radius:12px}
+.hero h2{color:#ffbd39}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:white;padding:15px;border-radius:12px;text-align:center}
+.card .emoji{font-size:42px}
+.price{color:#e87900;font-weight:bold}
+button{background:#ffbd39;border:0;padding:11px 15px;border-radius:8px;font-weight:bold}
+footer{text-align:center;padding:20px;color:#666}
+</style>
+</head>
+<body>
+<header>
+<h1>🛍️ SMART DUKAAN</h1>
+<p>आपकी अपनी ऑनलाइन दुकान</p>
+</header>
+<div class="search">
+<input id="search" placeholder="अपना सामान खोजें..." oninput="findProduct()">
+</div>
+<section class="hero">
+<h2>Welcome to Smart Dukaan!</h2>
+<p>खरीदारी अब होगी आसान और स्मार्ट।</p>
+</section>
+<div class="products" id="products">
+<div class="card"><div class="emoji">👕</div><h3>T-Shirt</h3><p class="price">₹299</p><button onclick="buy('T-Shirt')">ऑर्डर करें</button></div>
+<div class="card"><div class="emoji">👟</div><h3>Shoes</h3><p class="price">₹699</p><button onclick="buy('Shoes')">ऑर्डर करें</button></div>
+<div class="card"><div class="emoji">⌚</div><h3>Watch</h3><p class="price">₹499</p><button onclick="buy('Watch')">ऑर्डर करें</button></div>
+<div class="card"><div class="emoji">🎒</div><h3>Bag</h3><p class="price">₹399</p><button onclick="buy('Bag')">ऑर्डर करें</button></div>
+</div>
+<footer>© 2026 Smart Dukaan</footer>
+<script>
+function buy(item){
+alert(item+" का ऑर्डर देने के लिए दुकानदार से संपर्क करें।");
+}
+function findProduct(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(q)?"block":"none";
+});
+}
+</script>
+</body>
+</html>
+
