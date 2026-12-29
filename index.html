@@ -1,24 +1,26 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart Dukaan</title>
+<title>Smart Dukaan 2.0</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f5f7;color:#222}
-header{background:#171717;color:white;padding:20px;text-align:center}
-header h1{margin:0;color:#ffbd39}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
+header{background:#171717;color:white;text-align:center;padding:22px}
+header h1{color:#ffbd39;margin:0}
 .search{padding:15px}
-input{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;font-size:16px}
-.hero{background:#222;color:white;margin:10px;padding:25px;border-radius:12px}
+.search input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+.hero{background:#222;color:white;padding:25px;margin:10px;border-radius:15px}
 .hero h2{color:#ffbd39}
 .products{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.card{background:white;padding:15px;border-radius:12px;text-align:center}
-.card .emoji{font-size:42px}
-.price{color:#e87900;font-weight:bold}
-button{background:#ffbd39;border:0;padding:11px 15px;border-radius:8px;font-weight:bold}
-footer{text-align:center;padding:20px;color:#666}
+.card{background:white;border-radius:13px;padding:15px;text-align:center;box-shadow:0 2px 8px #ddd}
+.photo{font-size:55px}
+.price{color:#e87900;font-weight:bold;font-size:19px}
+button{background:#ffbd39;border:0;padding:12px;border-radius:8px;font-weight:bold;cursor:pointer}
+.order{width:100%;background:#25d366;color:white}
+footer{text-align:center;padding:25px;color:#666}
 </style>
 </head>
 <body>
@@ -26,31 +28,64 @@ footer{text-align:center;padding:20px;color:#666}
 <h1>🛍️ SMART DUKAAN</h1>
 <p>आपकी अपनी ऑनलाइन दुकान</p>
 </header>
+
 <div class="search">
-<input id="search" placeholder="अपना सामान खोजें..." oninput="findProduct()">
+<input id="search" placeholder="🔍 सामान खोजें..." oninput="findProduct()">
 </div>
+
 <section class="hero">
-<h2>Welcome to Smart Dukaan!</h2>
+<h2>आपका स्वागत है!</h2>
 <p>खरीदारी अब होगी आसान और स्मार्ट।</p>
+<p>⭐ शानदार सामान | आसान ऑर्डर</p>
 </section>
+
+<h2 style="text-align:center">हमारे प्रोडक्ट</h2>
 <div class="products" id="products">
-<div class="card"><div class="emoji">👕</div><h3>T-Shirt</h3><p class="price">₹299</p><button onclick="buy('T-Shirt')">ऑर्डर करें</button></div>
-<div class="card"><div class="emoji">👟</div><h3>Shoes</h3><p class="price">₹699</p><button onclick="buy('Shoes')">ऑर्डर करें</button></div>
-<div class="card"><div class="emoji">⌚</div><h3>Watch</h3><p class="price">₹499</p><button onclick="buy('Watch')">ऑर्डर करें</button></div>
-<div class="card"><div class="emoji">🎒</div><h3>Bag</h3><p class="price">₹399</p><button onclick="buy('Bag')">ऑर्डर करें</button></div>
+<div class="card">
+<div class="photo">👕</div>
+<h3>T-Shirt</h3>
+<p class="price">₹299</p>
+<button class="order" onclick="buy('T-Shirt',299)">WhatsApp ऑर्डर</button>
 </div>
-<footer>© 2026 Smart Dukaan</footer>
+<div class="card">
+<div class="photo">👟</div>
+<h3>Shoes</h3>
+<p class="price">₹699</p>
+<button class="order" onclick="buy('Shoes',699)">WhatsApp ऑर्डर</button>
+</div>
+<div class="card">
+<div class="photo">⌚</div>
+<h3>Watch</h3>
+<p class="price">₹499</p>
+<button class="order" onclick="buy('Watch',499)">WhatsApp ऑर्डर</button>
+</div>
+<div class="card">
+<div class="photo">🎒</div>
+<h3>Bag</h3>
+<p class="price">₹399</p>
+<button class="order" onclick="buy('Bag',399)">WhatsApp ऑर्डर</button>
+</div>
+</div>
+
+<footer>
+<p>© 2026 Smart Dukaan</p>
+<p>आपकी अपनी ऑनलाइन दुकान ❤️</p>
+</footer>
+
 <script>
-function buy(item){
-alert(item+" का ऑर्डर देने के लिए दुकानदार से संपर्क करें।");
+const whatsappNumber="918948526327";
+
+function buy(product,price){
+let message="नमस्ते! मुझे "+product+" ऑर्डर करना है। कीमत ₹"+price+" है।";
+window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),"_blank");
 }
+
 function findProduct(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.card').forEach(card=>{
+let q=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".card").forEach(card=>{
 card.style.display=card.innerText.toLowerCase().includes(q)?"block":"none";
 });
 }
 </script>
 </body>
 </html>
-
